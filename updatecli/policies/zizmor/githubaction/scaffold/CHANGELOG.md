@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.10.0
+
+* Ship the workflow template in the policy bundle and read it through `manifest://`, so pinning the policy also pins it. Requires Updatecli v0.126.0 or later
+
 ## 0.9.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field

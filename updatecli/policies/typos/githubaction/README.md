@@ -22,7 +22,7 @@ The workflow runs on all pull requests and pushes to main, checking for typos in
 
 ## REQUIREMENTS
 
-- `updatecli` CLI installed (recommended: latest stable release)
+- `updatecli` CLI v0.126.0 or later
 - Access to an OCI registry (set the `OCI_REGISTRY` environment variable)
 - Optional: `docker` (or another OCI client) for logging in and pulling/pushing policy
 - **GitHub Token** (`UPDATECLI_GITHUB_TOKEN`): Personal access token with scopes:
@@ -138,6 +138,7 @@ updatecli manifest push \
   --config updatecli.d \
   --values values.yaml \
   --policy Policy.yaml \
+  --assets assets/gha_typos.yaml \
   --tag "$OCI_REGISTRY/<policy-name>" \
   .
 ```
@@ -180,8 +181,10 @@ updatecli manifest show "$OCI_REGISTRY/<policy-name>:v1.0.0"
 
 Edit the template asset to customize typos behavior:
 
-- **Template location**: `assets/gha_typos.yaml`
-- After editing, republish the policy bundle (see PUBLISH section)
+- **Template location**: `assets/gha_typos.yaml`, shipped inside the policy and read through
+  `gha.template_path: manifest://../assets/gha_typos.yaml`, so pinning the policy also pins the template
+- After editing, republish the policy bundle with the template as an asset (see PUBLISH section)
+- To use your own template without republishing, set `gha.template_path` to a local file or a URL
 
 ### Common customizations
 
