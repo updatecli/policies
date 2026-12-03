@@ -14,7 +14,7 @@ It installs:
 | File | Trigger | What it does |
 | --- | --- | --- |
 | `.github/workflows/updatecli.yaml` | `release`, `workflow_dispatch`, `schedule` | `updatecli compose apply` — opens pull requests |
-| `.github/workflows/updatecli_test.yaml` | `pull_request` | `updatecli compose diff` — read-only dry run |
+| `.github/workflows/updatecli_test.yaml` | `pull_request` | `updatecli compose validate`, then `updatecli compose diff --disable-changelog` — read-only dry run |
 | `.github/workflows/updatecli_update.yaml` | `workflow_dispatch`, `push` to main, `schedule` | `updatecli compose apply` over a job matrix — refreshes pull requests that already exist |
 
 Every `uses:` is pinned to a commit digest with the human-readable tag kept as a trailing
@@ -166,6 +166,7 @@ gha:
 | `gha.udash.enabled` | `false` | render the `UPDATECLI_UDASH_*` variables and pass `--experimental` |
 | `gha.apply.enabled` / `.cron` | `true` / `0 12 */14 * *` | the apply workflow |
 | `gha.test.enabled` | `true` | the pull-request dry-run workflow |
+| `gha.test.strict` | `false` | add `--strict` to `compose validate`, so warnings fail the pull request too |
 | `gha.update.enabled` / `.cron` | `true` / `0 1 * * *` | the update workflow |
 | `gha.update.matrix` | one `--existing-only=true` leg | job matrix of the update workflow |
 | `gha.<workflow>.template_path` | `manifest://../assets/<file>` | the workflow template, shipped with the policy by default |

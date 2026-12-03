@@ -177,6 +177,9 @@ targets:
         # {{ if eq .gha.auth "gitea" }}
         giteaAuth: true
         # {{ end }}
+        # {{ if .gha.test.strict }}
+        strictValidation: true
+        # {{ end }}
   # {{ end }}
 
   # {{ if .gha.update.enabled }}
