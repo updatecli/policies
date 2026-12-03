@@ -51,7 +51,7 @@ to push.
 
 ## Requirements
 
-- `updatecli` installed (recommended: latest stable release).
+- `updatecli` v0.126.0 or later.
 - A **GitHub token** for the policy itself, with `repo` and `workflow` scopes, in the
   environment variable named by `scm.env_token` (default `GITHUB_TOKEN`). For
   `scm.kind: gitea`, a Gitea token with repository write access instead.
@@ -168,7 +168,7 @@ gha:
 | `gha.test.enabled` | `true` | the pull-request dry-run workflow |
 | `gha.update.enabled` / `.cron` | `true` / `0 1 * * *` | the update workflow |
 | `gha.update.matrix` | one `--existing-only=true` leg | job matrix of the update workflow |
-| `gha.<workflow>.template_path` | raw URL on `main` | where the asset template is fetched from |
+| `gha.<workflow>.template_path` | `manifest://../assets/<file>` | the workflow template, shipped with the policy by default |
 | `merge.strategy` | empty | `auto`, `client` or `manual`, overriding `automerge` when set |
 | `merge.after` | empty | how long a `client` merge waits before merging, such as `24h` |
 
@@ -219,7 +219,8 @@ updatecli diff        --values values.yaml ghcr.io/updatecli/policies/updatecli/
 updatecli apply       --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
 ```
 
-Pin by tag or digest for reproducible runs:
+Pin by tag or digest for reproducible runs. The workflow templates ship inside the policy,
+so the pin covers them too:
 
 ```sh
 updatecli apply --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.1.0
@@ -229,9 +230,10 @@ updatecli apply --values values.yaml ghcr.io/updatecli/policies/updatecli/github
 
 ### Modify the generated workflows
 
-The workflow templates live in `assets/` and are **fetched over HTTPS at run time** from
-`raw.githubusercontent.com` on the `main` branch — they are not part of the OCI bundle. To
-change what gets generated, host your own copy and override the path:
+The workflow templates live in `assets/` and ship inside the policy. Each `template_path`
+defaults to a `manifest://` path, which Updatecli resolves from the manifest's own folder,
+so the templates come from the policy version you run. To change what gets generated,
+point the path at your own copy, either a local file or a URL:
 
 ```yaml
 gha:
@@ -262,9 +264,11 @@ almost always the `updatecli/githubaction` bump policy. See point 2 above.
 **The scheduled workflow fails with a compose error.** The repository has no
 `updatecli-compose.yaml`. See point 3 above.
 
-**`failed to read template file … 404`.** `template_path` points at a file that does not
-exist on `main` yet. When developing this policy, point it at your branch temporarily, and
-restore the `main` URL before merging.
+**A `manifest://` path fails as an unknown URL scheme.** The Updatecli running the policy is
+older than v0.126.0. Upgrade it.
+
+**`no such file` for a template.** The policy was published without its `assets/` files.
+Publish it again with one `--assets` flag per file, as `.ci/scripts/release.bash` does.
 
 ## Links
 

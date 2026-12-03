@@ -1,5 +1,7 @@
 name: Install typos GitHub action workflow
 pipelineid: "{{ .pipelineid }}"
+# manifest:// paths need Updatecli v0.126.0 or later.
+version: "v0.126.0"
 
 sources:
   typos-action:

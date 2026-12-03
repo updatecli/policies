@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 0.4.0
+
+* Ship the workflow templates in the policy bundle and read them through `manifest://`, so pinning the policy also pins them. Requires Updatecli v0.126.0 or later
+
 ## 0.3.0
 
 * When `gha.udash.enabled` is true, add a `refresh` job to the update workflow that runs `updatecli compose diff` across all pipelines once the matrix jobs finish, so Udash is notified of merged or closed pull requests

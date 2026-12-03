@@ -115,12 +115,12 @@ gha:
   apply:
     enabled: true
     cron: "0 12 */14 * *"
-    template_path: "https://raw.githubusercontent.com/updatecli/policies/refs/heads/main/updatecli/policies/updatecli/githubaction/scaffold/assets/gha_updatecli.yaml"
+    template_path: "manifest://../assets/gha_updatecli.yaml"
 
   # test installs .github/workflows/updatecli_test.yaml
   test:
     enabled: true
-    template_path: "https://raw.githubusercontent.com/updatecli/policies/refs/heads/main/updatecli/policies/updatecli/githubaction/scaffold/assets/gha_updatecli_test.yaml"
+    template_path: "manifest://../assets/gha_updatecli_test.yaml"
 
   # update installs .github/workflows/updatecli_update.yaml
   #
@@ -142,7 +142,7 @@ gha:
     matrix:
       - target_name: "existing pipelines"
         apply_args: "--existing-only=true"
-    template_path: "https://raw.githubusercontent.com/updatecli/policies/refs/heads/main/updatecli/policies/updatecli/githubaction/scaffold/assets/gha_updatecli_update.yaml"
+    template_path: "manifest://../assets/gha_updatecli_update.yaml"
 
 pipeline:
   labels:
