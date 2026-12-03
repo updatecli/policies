@@ -4,7 +4,7 @@
 # (for example by adding a leading `---` and providing all required fields).
 
 # {{ if and .scm.enabled ( eq .scm.kind "github" ) }}
-# {{ $GitHubUser := env ""}}
+# {{ $GitHubUser := env "GITHUB_ACTOR"}}
 # {{ $GitHubUsername := env "GITHUB_ACTOR"}}
 # {{ $GitHubPAT := env .scm.env_token }}
 # {{ $GitHubRepositoryList := env "GITHUB_REPOSITORY" | split "/"}}

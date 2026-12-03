@@ -51,7 +51,7 @@ to push.
 
 ## Requirements
 
-- `updatecli` installed (recommended: latest stable release).
+- `updatecli` v0.126.0 or later.
 - A **GitHub token** for the policy itself, with `repo` and `workflow` scopes, in the
   environment variable named by `scm.env_token` (default `GITHUB_TOKEN`). For
   `scm.kind: gitea`, a Gitea token with repository write access instead.
@@ -115,6 +115,10 @@ appends `--experimental` to the `updatecli compose apply` command — Udash publ
 behind that flag. With Udash off, the workflows run without `--experimental`, since nothing
 else they do requires it.
 
+It also adds a `refresh` job to the update workflow. Once every matrix job has finished, it
+runs `updatecli compose diff --experimental` across all pipelines with read-only
+permissions, so Udash learns about pull requests that were merged or closed in the meantime.
+
 ### Adding a language runtime
 
 Both are off by default and independent — enable either, both, or neither.
@@ -168,7 +172,7 @@ gha:
 | `gha.test.enabled` | `true` | the pull-request dry-run workflow |
 | `gha.update.enabled` / `.cron` | `true` / `0 1 * * *` | the update workflow |
 | `gha.update.matrix` | one `--existing-only=true` leg | job matrix of the update workflow |
-| `gha.<workflow>.template_path` | raw URL on `main` | where the asset template is fetched from |
+| `gha.<workflow>.template_path` | `manifest://../assets/<file>` | the workflow template, shipped with the policy by default |
 | `merge.strategy` | empty | `auto`, `client` or `manual`, overriding `automerge` when set |
 | `merge.after` | empty | how long a `client` merge waits before merging, such as `24h` |
 
@@ -208,30 +212,44 @@ export GITHUB_TOKEN="your_github_token"
 updatecli manifest show --config updatecli.d --values values.yaml
 
 # Dry run against the current directory (scm.enabled: false)
-updatecli diff --config updatecli.d --values values.yaml
+updatecli pipeline diff --config updatecli.d --values values.yaml
 ```
 
 ### From the OCI registry
 
 ```sh
-updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
-updatecli diff        --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
-updatecli apply       --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
+updatecli manifest show     --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
+updatecli pipeline diff     --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
+updatecli pipeline apply    --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
 ```
 
-Pin by tag or digest for reproducible runs:
+### From a compose file
 
-```sh
-updatecli apply --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.1.0
+Pin the policy by tag and digest, so a republished tag cannot change what runs:
+
+```yaml
+# updatecli-compose.yaml
+policies:
+  - name: Configure Updatecli workflows
+    id: updatecli-workflows
+    policy: ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
+    valuesinline:
+      pipelineid: updatecli-workflows
+      gha:
+        auth: token
 ```
+
+Run the `autodiscovery/updatecli` policy on the same compose file to keep that pin current.
+The workflow templates ship inside the policy, so the pin covers them too.
 
 ## Customisation
 
 ### Modify the generated workflows
 
-The workflow templates live in `assets/` and are **fetched over HTTPS at run time** from
-`raw.githubusercontent.com` on the `main` branch — they are not part of the OCI bundle. To
-change what gets generated, host your own copy and override the path:
+The workflow templates live in `assets/` and ship inside the policy. Each `template_path`
+defaults to a `manifest://` path, which Updatecli resolves from the manifest's own folder,
+so the templates come from the policy version you run. To change what gets generated,
+point the path at your own copy, either a local file or a URL:
 
 ```yaml
 gha:
@@ -253,7 +271,7 @@ Two things to know when editing one:
 into `.github/workflows/` fails without the latter. Then:
 
 ```sh
-updatecli diff --log-level debug --config updatecli.d --values values.yaml
+updatecli pipeline diff --debug --config updatecli.d --values values.yaml
 ```
 
 **A pull request is opened on every run.** Something else is rewriting the same files —
@@ -262,9 +280,11 @@ almost always the `updatecli/githubaction` bump policy. See point 2 above.
 **The scheduled workflow fails with a compose error.** The repository has no
 `updatecli-compose.yaml`. See point 3 above.
 
-**`failed to read template file … 404`.** `template_path` points at a file that does not
-exist on `main` yet. When developing this policy, point it at your branch temporarily, and
-restore the `main` URL before merging.
+**A `manifest://` path fails as an unknown URL scheme.** The Updatecli running the policy is
+older than v0.126.0. Upgrade it.
+
+**`no such file` for a template.** The policy was published without its `assets/` files.
+Publish it again with one `--assets` flag per file, as `.ci/scripts/release.bash` does.
 
 ## Links
 

@@ -19,10 +19,20 @@ function release(){
   # Trim policy path with root directory path
   local POLICY_DIR="${1#"$POLICIES_ROOT_DIR/"}"
 
+  # Ship every file under assets/ with the policy, so manifests can read them
+  # through manifest:// paths once the policy is pulled.
+  local ASSETS=()
+  if [[ -d "$POLICY_ROOT_DIR/assets" ]]; then
+    while IFS= read -r ASSET; do
+      ASSETS+=(--assets "${ASSET#"$POLICY_ROOT_DIR/"}")
+    done < <(find "$POLICY_ROOT_DIR/assets" -type f | sort)
+  fi
+
   updatecli manifest push \
     --config updatecli.d \
     --values values.yaml \
     --policy Policy.yaml \
+    ${ASSETS[@]+"${ASSETS[@]}"} \
     --tag "$OCI_REPOSITORY/$POLICY_DIR" \
     "$POLICY_ROOT_DIR"
 }

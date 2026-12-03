@@ -68,7 +68,7 @@ description: |+
 
 
 gha:
-  template_path: "https://raw.githubusercontent.com/updatecli/policies/refs/heads/main/updatecli/policies/typos/githubaction/assets/gha_typos.yaml"
+  template_path: "manifest://../assets/gha_typos.yaml"
 
 pipeline:
   labels:
