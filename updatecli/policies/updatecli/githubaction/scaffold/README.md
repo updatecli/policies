@@ -13,9 +13,9 @@ It installs:
 
 | File | Trigger | What it does |
 | --- | --- | --- |
-| `.github/workflows/updatecli.yaml` | `release`, `workflow_dispatch`, `schedule` | `updatecli compose apply` — opens pull requests |
+| `.github/workflows/updatecli.yaml` | `release` (published), `workflow_dispatch`, `schedule` | `updatecli compose apply` — opens pull requests |
 | `.github/workflows/updatecli_test.yaml` | `pull_request` | `updatecli compose validate`, then `updatecli compose diff --disable-changelog` — read-only dry run |
-| `.github/workflows/updatecli_update.yaml` | `workflow_dispatch`, `push` to main, `schedule` | `updatecli compose apply` over a job matrix — refreshes pull requests that already exist |
+| `.github/workflows/updatecli_update.yaml` | `workflow_dispatch`, `push` to `gha.update.branch`, `schedule` | `updatecli compose apply` over a job matrix — refreshes pull requests that already exist |
 
 Every `uses:` is pinned to a commit digest with the human-readable tag kept as a trailing
 comment, and the `updatecli-action` `with.version` input tracks the latest Updatecli release.
@@ -52,9 +52,10 @@ to push.
 ## Requirements
 
 - `updatecli` v0.126.0 or later.
-- A **GitHub token** for the policy itself, with `repo` and `workflow` scopes, in the
-  environment variable named by `scm.env_token` (default `GITHUB_TOKEN`). For
-  `scm.kind: gitea`, a Gitea token with repository write access instead.
+- A **GitHub token** for the policy itself, with `repo` and `workflow` scopes. Updatecli
+  reads `UPDATECLI_GITHUB_TOKEN`, a GitHub App or `GITHUB_TOKEN` from the environment by
+  itself; set `scm.env_token` only to read another variable. For `scm.kind: gitea`, a Gitea
+  token with repository write access in `UPDATECLI_GITEA_TOKEN` instead.
 - An `updatecli-compose.yaml` in each target repository (see above).
 
 ## Policy configuration
@@ -86,7 +87,6 @@ scm:
   owner: myorg
   repository: myrepo
   branch: main
-  env_token: GITEA_TOKEN
 
 gha:
   auth: gitea
@@ -95,8 +95,9 @@ gha:
 
 Four things to know:
 
-- **`scm.url` is required** by the Gitea SCM, and `scm.env_token` should name a Gitea token
-  (typically `GITEA_TOKEN`) rather than the `GITHUB_TOKEN` default.
+- **`scm.url` is required** by the Gitea SCM. Export the Gitea token as
+  `UPDATECLI_GITEA_TOKEN`, or set `scm.env_token` to the variable that holds it, such as
+  `GITEA_TOKEN`.
 - **The Gitea pull request action supports only a title and a body.** `labels`, `automerge`,
   `mergemethod` and `parent` are silently ignored for `scm.kind: gitea`.
 - **`workflow_dir` is optional.** Gitea Actions reads both `.github/workflows` and
@@ -168,6 +169,7 @@ gha:
 | `gha.test.enabled` | `true` | the pull-request dry-run workflow |
 | `gha.test.strict` | `false` | add `--strict` to `compose validate`, so warnings fail the pull request too |
 | `gha.update.enabled` / `.cron` | `true` / `0 1 * * *` | the update workflow |
+| `gha.update.branch` | `main` | default branch of the target repository; a push to it runs the update workflow |
 | `gha.update.matrix` | one `--existing-only=true` leg | job matrix of the update workflow |
 | `gha.<workflow>.template_path` | `manifest://../assets/<file>` | the workflow template, shipped with the policy by default |
 | `merge.strategy` | empty | `auto`, `client` or `manual`, overriding `automerge` when set |
@@ -203,28 +205,24 @@ convention, so it is not the default:
 ### Local testing
 
 ```sh
-export GITHUB_TOKEN="your_github_token"
+export UPDATECLI_GITHUB_TOKEN="your_github_token"
 
 # Inspect the rendered manifest
 updatecli manifest show --config updatecli.d --values values.yaml
 
 # Dry run against the current directory (scm.enabled: false)
-updatecli diff --config updatecli.d --values values.yaml
+updatecli pipeline diff --config updatecli.d --values values.yaml
 ```
 
 ### From the OCI registry
 
-```sh
-updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
-updatecli diff        --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
-updatecli apply       --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold
-```
-
-Pin by tag or digest for reproducible runs. The workflow templates ship inside the policy,
-so the pin covers them too:
+Pin the policy by tag and digest, so a republished tag cannot change what runs. The workflow
+templates ship inside the policy, so the pin covers them too:
 
 ```sh
-updatecli apply --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.1.0
+updatecli manifest show  --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
+updatecli pipeline diff  --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
 ```
 
 ## Customisation
@@ -256,7 +254,7 @@ Two things to know when editing one:
 into `.github/workflows/` fails without the latter. Then:
 
 ```sh
-updatecli diff --log-level debug --config updatecli.d --values values.yaml
+updatecli pipeline diff --debug --config updatecli.d --values values.yaml
 ```
 
 **A pull request is opened on every run.** Something else is rewriting the same files —

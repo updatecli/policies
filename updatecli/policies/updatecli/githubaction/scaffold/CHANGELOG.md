@@ -5,6 +5,13 @@
 * Run `updatecli compose validate` before `updatecli compose diff` in the generated test workflow, so an invalid compose file or manifest fails with a clear error
 * Add the `gha.test.strict` value, off by default, to run that validation with `--strict`
 * Run the test workflow's `updatecli compose diff` with `--disable-changelog`, since a dry run reads no changelog
+* Set the SCM `token` only when `scm.token` or the variable named by `scm.env_token` holds one, and drop the `GITHUB_TOKEN` default of `scm.env_token`. Updatecli then reads `UPDATECLI_GITHUB_TOKEN`, a GitHub App or `GITHUB_TOKEN` by itself, and a Gitea SCM no longer picks up `GITHUB_TOKEN` over `UPDATECLI_GITEA_TOKEN`
+* Remove the literal token example from `values.yaml`
+* Read `GITHUB_ACTOR` instead of an empty `env ""` lookup for the default `user` of the GitHub SCM
+* Title pull requests `chore(updatecli): …`, following conventional commits
+* Set `url`, `owner` and `repository` on the Gitea pull request action, so `updatecli manifest validate` and `updatecli compose validate` pass with `scm.kind: gitea`
+* Generated workflows: run apply and update one at a time with a shared `concurrency` group, run the apply workflow once per published release, and add the `gha.update.branch` value for the branch whose pushes refresh pull requests
+* README: use `updatecli pipeline diff|apply` and pin the policy by tag and digest
 
 ## 0.4.0
 

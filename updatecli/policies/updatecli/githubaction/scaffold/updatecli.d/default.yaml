@@ -220,6 +220,7 @@ targets:
         giteaAuth: true
         # {{ end }}
         cron: "{{ .gha.update.cron }}"
+        pushBranch: '{{ default "main" .gha.update.branch }}'
         updateMatrix:
           # {{ range .gha.update.matrix }}
           - target_name: "{{ .target_name }}"

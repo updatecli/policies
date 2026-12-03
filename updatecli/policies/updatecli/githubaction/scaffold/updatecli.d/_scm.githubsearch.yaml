@@ -1,12 +1,13 @@
 # {{ if and .scm.enabled ( eq .scm.kind "githubsearch" ) }}
 # {{ $GitHubUser := env "GITHUB_ACTOR"}}
 # {{ $GitHubUsername := env "GITHUB_ACTOR"}}
-# {{ $GitHubPAT := env .scm.env_token }}
+# {{ $Token := "" }}
+# {{ if .scm.token }}{{ $Token = .scm.token }}{{ else if .scm.env_token }}{{ $Token = env .scm.env_token }}{{ end }}
 actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'install Updatecli gha workflows {{ source "updatecli-version" }}'
+      title: 'chore(updatecli): install Updatecli gha workflows {{ source "updatecli-version" }}'
       merge:
         strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'
         # {{ if .merge.after }}
@@ -37,7 +38,10 @@ scms:
       # {{ if kindIs "int" .scm.limit }}
       limit: {{ .scm.limit }}
       # {{ end }}
-      token: "{{ default $GitHubPAT .scm.token }}"
+      # Without a token here, Updatecli reads UPDATECLI_GITHUB_TOKEN, a GitHub App or GITHUB_TOKEN.
+      # {{ if $Token }}
+      token: "{{ $Token }}"
+      # {{ end }}
       username: "{{ default $GitHubUsername  .scm.username }}"
       branch: "{{ .scm.branch }}"
       # {{ if .scm.commitusingapi }}

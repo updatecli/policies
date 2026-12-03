@@ -10,22 +10,19 @@ scm:
   # SCM provider kind (supported: github, githubsearch, gitea).
   # Use lowercase values.
   #
-  # gitea requires `url` below (for example https://codeberg.org) and an
-  # `env_token` pointing at a Gitea token, usually GITEA_TOKEN. The Gitea pull
+  # gitea requires `url` below (for example https://codeberg.org) and a Gitea
+  # token in UPDATECLI_GITEA_TOKEN, or in the variable named by `env_token`. The Gitea pull
   # request action ignores labels, automerge, mergemethod and parent.
   kind: github
 
   # Gitea instance URL. Required when kind is gitea, unused otherwise.
   # url: "https://codeberg.org"
 
-  # Token lookup: by default Updatecli reads the token from the named
-  # environment variable. Set this to the env var name (e.g. GITHUB_TOKEN).
-  # Alternatively, you may set `token` below to provide a literal token
-  # (not recommended for checked-in files).
-  env_token: GITHUB_TOKEN
-
-  # Optional: provide a literal token here (overrides env_token). Avoid committing secrets.
-  # token: "ghp_xxx"
+  # Updatecli reads the token from the environment by itself:
+  # UPDATECLI_GITHUB_TOKEN, a GitHub App or GITHUB_TOKEN for GitHub, and
+  # UPDATECLI_GITEA_TOKEN for Gitea. Set env_token only to read another variable.
+  # Keep tokens in the environment, never in a values file.
+  # env_token: MY_TOKEN_VARIABLE
 
   # Repository settings (recommended to fill for CI / automation):
   # owner: my-org-or-user
@@ -143,6 +140,9 @@ gha:
   update:
     enabled: true
     cron: "0 1 * * *"
+    # branch is the default branch of the target repository: a push to it
+    # refreshes the pull requests Updatecli already opened.
+    branch: main
     matrix:
       - target_name: "existing pipelines"
         apply_args: "--existing-only=true"
