@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
   - `repository`: repository name
   - `branch`: target branch
   - `username`: SCM username for authentication
-  - `commitmessage`: structured commit message (`type`, `title`, `body`, `scope`, etc.)
+  - `commitmessage`: structured commit message (`type`, `scope`, `body`, `footers`, `hidecredit`)
 - `src`: source repository
   - `url`: git clone URL of the source repository
   - `branch`: branch to read files from

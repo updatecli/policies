@@ -54,9 +54,6 @@ scms:
                 # {{ if .scm.commitmessage.type }}
                 type: '{{ .scm.commitmessage.type }}'
                 # {{ end }}
-                # {{ if .scm.commitmessage.title }}
-                title: '{{ .scm.commitmessage.title }}'
-                # {{ end }}
                 # {{ if .scm.commitmessage.body }}
                 body: '{{ .scm.commitmessage.body }}'
                 # {{ end }}
