@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1
+
+* Fix the pull request title, which read "bump NodeJS" instead of "bump npm"
+
 ## 0.12.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field

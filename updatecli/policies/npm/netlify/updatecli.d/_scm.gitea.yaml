@@ -2,7 +2,7 @@
 # {{ $GiteaPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: bump NodeJS to {{ source "npm" }}'
+        title: 'deps: bump npm to {{ source "npm" }}'
         kind: "gitea/pullrequest"
         scmid: "default"
 

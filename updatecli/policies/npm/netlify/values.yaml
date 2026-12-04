@@ -26,7 +26,7 @@ scm:
   limit: 3
 versionpattern: "*"
 
-## The Github settings is used to retrieve the latest NodeJS version
+## The GitHub settings are used to retrieve the latest npm version
 github:
   #token: ""
   env_token: "GITHUB_TOKEN"
