@@ -52,6 +52,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `crawlers`: map of crawler names to enable/disable flags and optional `spec` blocks
 - `action.enabled`: controls whether a GitHub pull request action is injected
 - `action.spec`: raw GitHub pull request action configuration (including `labels`)
+- `pipeline.labels`: labels set on the pipeline, to select it with `--labels` (default: `ecosystem: all`, `policy: autodiscovery`)
 - `scm.enabled`: enables SCM integration
 - `scm.user`, `scm.owner`, `scm.repository`, `scm.branch`, `scm.token`, `scm.username`: SCM connection settings
 - `scm.email`, `scm.commitusingapi`: optional SCM settings

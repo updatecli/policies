@@ -48,6 +48,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
 - `merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `labels`: labels applied on GitHub and GitHub search pull requests (default: `documentation`)
+- `pipeline.labels`: labels set on the pipeline, to select it with `--labels` (default: `ecosystem: releasepost`, `policy: releasepost`)
 - `configpath`: path to the `releasepost` configuration file (default: `.releasepost.yaml`)
 - `releasedir`: directory where release note files are written (default: `content/en/changelogs/`)
 - `scm`: optional SCM configuration used to open pull requests

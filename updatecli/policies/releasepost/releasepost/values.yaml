@@ -35,3 +35,9 @@ scm:
 ## env_token names the variable holding the GitHub token passed to releasepost
 github:
   env_token: "GITHUB_TOKEN"
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "releasepost"
+    policy: "releasepost"

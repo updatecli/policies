@@ -37,3 +37,9 @@ github:
   env_token: "GITHUB_TOKEN"
   #username: ""
   env_username: "GITHUB_ACTOR"
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "golangci-lint"
+    policy: "githubaction"
