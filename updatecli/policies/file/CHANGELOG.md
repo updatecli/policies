@@ -2,6 +2,7 @@
 
 ## 0.5.0
 
+* Stop reading `scm.commitmessage.title`, which Updatecli ignores since v0.114.0
 * Deprecate the `pr.automerge` value: set `pr.merge.strategy` to `auto` instead of `pr.automerge: true`. `pr.automerge: true` still enables auto-merge while `pr.merge.strategy` is empty, and will be removed in a future release
 * Render `labels` only when `pipeline.labels` is set, so the manifest stays valid without it
 
