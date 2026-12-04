@@ -1,6 +1,6 @@
 name: "deps: bump NPM packages version"
 pipelineid: {{ .pipelineid }}
-version: v0.103.0
+version: "0.116.0"
 
 autodiscovery:
   groupby: {{ .groupby }}

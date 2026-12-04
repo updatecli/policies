@@ -1,6 +1,6 @@
 name: '{{ .name }}'
 pipelineid: '{{ .pipelineid }}'
-version: v0.109.0
+version: "0.116.0"
 
 autodiscovery:
   groupby: {{ .groupby }}

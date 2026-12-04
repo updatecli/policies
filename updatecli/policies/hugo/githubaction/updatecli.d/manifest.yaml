@@ -1,6 +1,6 @@
 name : 'deps: Bump HUGO version from GitHub Action'
 pipelineid: '{{ .pipelineid }}'
-version: 0.103.0
+version: "0.116.0"
 
 sources:
     hugo:

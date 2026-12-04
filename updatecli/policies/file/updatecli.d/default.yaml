@@ -1,6 +1,7 @@
 # {{ $DefaultTitle := (print "chore: sync file(s) from " .src.url ) }}
 
 name: '{{ default $DefaultTitle .title }}'
+version: "0.116.0"
 
 # {{ if .pipelineid }}
 pipelineid: '{{ .pipelineid }}'
