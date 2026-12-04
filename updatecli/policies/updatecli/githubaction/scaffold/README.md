@@ -98,7 +98,7 @@ Four things to know:
 - **`scm.url` is required** by the Gitea SCM. Export the Gitea token as
   `UPDATECLI_GITEA_TOKEN`, or set `scm.env_token` to the variable that holds it, such as
   `GITEA_TOKEN`.
-- **The Gitea pull request action supports only a title and a body.** `labels`, `automerge`,
+- **The Gitea pull request action supports only a title and a body.** `labels`, `merge`,
   `mergemethod` and `parent` are silently ignored for `scm.kind: gitea`.
 - **`workflow_dir` is optional.** Gitea Actions reads both `.github/workflows` and
   `.gitea/workflows`; set it to the latter if you want Gitea workflows kept separate.
@@ -172,7 +172,8 @@ gha:
 | `gha.update.branch` | `main` | default branch of the target repository; a push to it runs the update workflow |
 | `gha.update.matrix` | one `--existing-only=true` leg | job matrix of the update workflow |
 | `gha.<workflow>.template_path` | `manifest://../assets/<file>` | the workflow template, shipped with the policy by default |
-| `merge.strategy` | empty | `auto`, `client` or `manual`, overriding `automerge` when set |
+| `merge.strategy` | `""` | empty or `manual` never merges, `auto` enables GitHub auto-merge, `client` lets Updatecli merge after `merge.after` |
+| `automerge` | unset | Deprecated: use `merge.strategy: auto`. `true` still enables auto-merge while `merge.strategy` is empty |
 | `merge.after` | empty | how long a `client` merge waits before merging, such as `24h` |
 
 > **Scheduling.** If you scaffold this across a whole organisation, vary `gha.apply.cron`
