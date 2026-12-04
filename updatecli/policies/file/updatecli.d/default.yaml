@@ -25,7 +25,6 @@ targets:
         name: 'sync {{ $file.dst }} file'
         kind: 'file'
         sourceid: '{{ $index }}'
-        # {{ .source.url }}
         # {{ if $scmEnabled }}
         scmid: 'default'
         # {{ end }}

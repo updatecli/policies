@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+* Render `labels` only when `pipeline.labels` is set, so the manifest stays valid without it
+
 ## 0.4.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field

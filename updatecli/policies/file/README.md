@@ -48,6 +48,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `pr.automerge`: deprecated, use `pr.merge.strategy: auto`. `pr.automerge: true` still enables auto-merge while `pr.merge.strategy` is empty
 - `pr.merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `pr.labels`: labels applied to pull requests
+- `pipeline.labels`: optional key-value labels set on the pipeline, such as `policy: file`
 - `scm`: destination repository SCM configuration
   - `kind`: SCM provider (`github`, `gitea`, `bitbucket`, `gitlab`, `stash`)
   - `commitusingapi`: commit via the provider API rather than git (default: `true`, GitHub only)
