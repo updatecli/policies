@@ -13,7 +13,6 @@ targets:
         kind: golang/gomod
 # {{ if .scm.enabled }}
         scmid: default
-        actionid: default
 # {{ end }}
         sourceid: golang
 
