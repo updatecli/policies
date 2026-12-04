@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Maven dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(maven): bump patch dependencies"
+name: "deps(maven): update patch dependencies"
 pipelineid: "maven-patch"
 groupby: individual
 merge:

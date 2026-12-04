@@ -27,7 +27,7 @@ scm:
   # branch: main
 
   limit: 3
-name: 'deps(golangci-lint): bump golangci-lint version used by GitHub Actions'
+name: 'deps(golangci-lint): update golangci-lint in GitHub Actions workflows'
 
 versionpattern: "*"
 

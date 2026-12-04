@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates argocd-discovered dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(argocd): bump patch dependencies"
+name: "deps(argocd): update patch dependencies"
 pipelineid: "argocd-patch"
 groupby: individual
 merge:

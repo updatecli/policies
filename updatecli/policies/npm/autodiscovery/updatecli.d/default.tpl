@@ -1,4 +1,4 @@
-name: "deps: bump NPM packages version"
+name: "deps(npm): update npm packages"
 pipelineid: '{{ .pipelineid }}'
 version: "0.116.0"
 

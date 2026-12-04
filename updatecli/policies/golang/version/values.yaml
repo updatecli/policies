@@ -1,4 +1,4 @@
-name: "deps: Bump Golang version"
+name: "deps(golang): update Go version"
 pipelineid: golang-version
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

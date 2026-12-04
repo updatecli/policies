@@ -17,7 +17,7 @@ actions:
       url: "{{ .scm.url }}"
       owner: "{{ .scm.owner }}"
       repository: "{{ .scm.repository }}"
-      title: 'chore(updatecli): install Updatecli gha workflows {{ source "updatecli-version" }}'
+      title: 'ci(updatecli): install Updatecli workflows with Updatecli {{ source "updatecli-version" }}'
       body: "{{ .description }}"
     scmid: "default"
 

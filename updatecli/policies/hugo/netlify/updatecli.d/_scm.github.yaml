@@ -5,7 +5,7 @@
 # {{ $GitHubRepositoryList := env "GITHUB_REPOSITORY" | split "/"}}
 actions:
     default:
-        title: 'deps: bump HUGO to {{ source "hugo" }}'
+        title: 'deps(hugo): update Hugo to {{ source "hugo" }}'
         kind: "github/pullrequest"
         spec:
             merge:

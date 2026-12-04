@@ -13,7 +13,7 @@ actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'chore(updatecli): install Updatecli gha workflows {{ source "updatecli-version" }}'
+      title: 'ci(updatecli): install Updatecli workflows with Updatecli {{ source "updatecli-version" }}'
       merge:
         strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'
         # {{ if .merge.after }}

@@ -2,7 +2,7 @@
 # {{ $GitlabPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: bump npm to {{ source "npm" }}'
+        title: 'deps(npm): update npm to {{ source "npm" }}'
         kind: "gitlab/mergerequest"
         scmid: "default"
 

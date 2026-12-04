@@ -5,7 +5,7 @@
 # {{ $GitHubRepositoryList := env "GITHUB_REPOSITORY" | split "/"}}
 actions:
     default:
-        title: 'deps: bump NodeJS to {{ source "node" }}'
+        title: 'deps(nodejs): update Node.js to {{ source "node" }}'
         kind: "github/pullrequest"
         spec:
             merge:

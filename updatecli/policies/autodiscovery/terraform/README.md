@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Terraform provider/module dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(terraform): bump patch dependencies"
+name: "deps(terraform): update patch dependencies"
 pipelineid: "terraform-patch"
 groupby: individual
 merge:

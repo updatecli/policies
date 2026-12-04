@@ -2,6 +2,7 @@
 
 ## 0.7.1
 
+* Reword the pipeline name and pull request title: "update ... to" instead of "bump", with a lowercase conventional-commit scope
 * Render `scms` only when an SCM is configured, so the manifest stays valid outside GitHub Actions with `scm.enabled` false
 
 ## 0.7.0

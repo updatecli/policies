@@ -12,7 +12,7 @@ actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'install Zizmor gha action {{ source "zizmor-action" }}'
+      title: 'ci(zizmor): install zizmor workflow with zizmor-action {{ source "zizmor-action" }}'
       merge:
         strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'
         # {{ if .merge.after }}

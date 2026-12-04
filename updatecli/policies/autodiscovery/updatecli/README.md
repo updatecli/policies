@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates discovered Updatecli targets with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(updatecli): bump patch policies"
+name: "deps(updatecli): update patch policies"
 pipelineid: "updatecli-patch"
 groupby: individual
 merge:

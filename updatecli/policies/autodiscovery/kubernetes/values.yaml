@@ -1,4 +1,4 @@
-name: "deps(kubernetes): bump all dependencies"
+name: "deps(kubernetes): update all dependencies"
 #pipelineid: kubernetes
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

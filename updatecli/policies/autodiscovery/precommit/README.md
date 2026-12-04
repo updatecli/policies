@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates pre-commit hook dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(precommit): bump patch dependencies"
+name: "deps(precommit): update patch dependencies"
 pipelineid: "precommit-patch"
 groupby: individual
 merge:

@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Helmfile chart dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(helmfile): bump patch dependencies"
+name: "deps(helmfile): update patch dependencies"
 pipelineid: "helmfile-patch"
 groupby: individual
 merge:

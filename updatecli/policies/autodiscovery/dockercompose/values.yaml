@@ -1,4 +1,4 @@
-name: "deps(dockercompose): bump dependencies"
+name: "deps(dockercompose): update all dependencies"
 # pipelineid: dockercompose
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

@@ -1,10 +1,10 @@
-name : 'deps: Bump Node version in Netlify configuration'
+name : 'deps(nodejs): update Node.js in Netlify configuration'
 version: "0.116.0"
 pipelineid: '{{ .pipelineid }}'
 
 sources:
     majornodeversion:
-        name: "Get latest NodeJS version"
+        name: "Get latest Node.js version"
         kind: "githubrelease"
         transformers:
             - trimprefix: v
@@ -20,7 +20,7 @@ sources:
                 kind: "semver"
                 pattern: '{{ .versionpattern }}'
     node:
-        name: "Get latest NodeJS version"
+        name: "Get latest Node.js version"
         kind: "githubrelease"
         spec:
             owner: "nodejs"
@@ -34,7 +34,7 @@ sources:
             - trimprefix: v
 targets:
     netlify:
-        name: 'deps: update Node used by Netlify to {{ source "node" }}'
+        name: 'deps(nodejs): update Node.js in Netlify configuration to {{ source "node" }}'
         kind: file
         disablesourceinput: true
         spec:

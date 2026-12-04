@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates cargo crate dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(cargo): bump patch dependencies"
+name: "deps(cargo): update patch dependencies"
 pipelineid: "cargo-patch"
 groupby: individual
 merge:

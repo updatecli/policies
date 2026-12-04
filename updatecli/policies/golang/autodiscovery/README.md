@@ -59,7 +59,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Go dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(golang): bump patch dependencies"
+name: "deps(golang): update patch dependencies"
 pipelineid: "golang-autodiscovery-patch"
 groupby: individual
 merge:

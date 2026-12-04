@@ -1,4 +1,4 @@
-name: "deps(terragrunt): bump all dependencies"
+name: "deps(terragrunt): update all dependencies"
 #pipelineid: terragrunt
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

@@ -2,6 +2,7 @@
 
 ## 0.4.0
 
+* Reword the pipeline name and pull request title: "update ... to" instead of "bump", with a lowercase conventional-commit scope
 * Rename the default `pipelineid` from `gha_typos` to `typos-githubaction`, in kebab-case. Pull requests opened under the old id are not reused: close them, or set `pipelineid: gha_typos` to keep them
 * Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 

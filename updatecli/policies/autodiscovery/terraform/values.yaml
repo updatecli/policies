@@ -1,4 +1,4 @@
-name: "deps(terraform): bump all dependencies"
+name: "deps(terraform): update all dependencies"
 #pipelineid: terraform
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

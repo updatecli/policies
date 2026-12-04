@@ -42,7 +42,7 @@ The default `scm.env_token` value is `GITHUB_TOKEN`. For non-GitHub providers, s
 
 The default `values.yaml` exposes these top-level inputs:
 
-- `name`: pipeline name (defaults to `deps(pyproject): bump all dependencies`)
+- `name`: pipeline name (defaults to `deps(pyproject): update all dependencies`)
 - `pipelineid`: optional pipeline identifier
 - `merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `merge.after`)
 - `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
