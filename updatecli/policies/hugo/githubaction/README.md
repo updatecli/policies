@@ -42,6 +42,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `pipelineid`: optional pipeline identifier
 - `automerge`: controls GitHub and GitHub search pull request automerge behavior
 - `merge.strategy`: pull request merge strategy, one of `auto`, `client` or `manual`, overriding `automerge` when set
+- `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
 - `merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `labels`: labels applied on GitHub and GitHub search pull requests
 - `scm`: optional SCM configuration used to open pull requests
