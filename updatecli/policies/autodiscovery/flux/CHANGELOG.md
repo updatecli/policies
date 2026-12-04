@@ -2,6 +2,7 @@
 
 ## 0.11.0
 
+* Declare Updatecli 0.116.0 as the minimum version, which `merge.strategy` needs
 * Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 
 ## 0.10.0

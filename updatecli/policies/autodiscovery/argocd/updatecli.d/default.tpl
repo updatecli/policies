@@ -1,4 +1,5 @@
 name: '{{ .name }}'
+version: "0.116.0"
 #{{ if .pipelineid }}
 pipelineid: '{{ .pipelineid }}'
 #{{ end }}

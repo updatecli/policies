@@ -1,4 +1,5 @@
 name : 'deps: Bump Node version in Netlify configuration'
+version: "0.116.0"
 pipelineid: '{{ .pipelineid }}'
 
 sources:

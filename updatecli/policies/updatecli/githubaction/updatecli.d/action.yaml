@@ -1,6 +1,6 @@
 name: "deps: bump Updatecli GH action"
 pipelineid: "{{ .pipelineid }}"
-version: v0.103.0
+version: "0.116.0"
 
 sources:
   updatecli:

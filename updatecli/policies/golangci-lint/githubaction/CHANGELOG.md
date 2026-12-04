@@ -2,6 +2,7 @@
 
 ## 0.10.0
 
+* Declare Updatecli 0.116.0 as the minimum version, which `merge.strategy` needs
 * Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Fix the default pipeline name and the source name, which referred to Updatecli instead of golangci-lint
 
