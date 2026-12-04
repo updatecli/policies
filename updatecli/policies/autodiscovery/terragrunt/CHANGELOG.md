@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.7.1
+## 0.8.0
 
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Fix the default pipeline name, which read "bump all policies" instead of "bump all dependencies"
 
 ## 0.7.0

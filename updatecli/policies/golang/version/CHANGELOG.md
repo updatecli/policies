@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.9.1
+## 0.10.0
 
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Remove the `actionid` key from the `go.mod` target, which targets do not support and strict validation rejects
 
 ## 0.9.0

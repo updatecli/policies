@@ -1,5 +1,4 @@
 pipelineid: rancher-fleet
-automerge: false
 
 scm:
   enabled: true

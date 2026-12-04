@@ -39,8 +39,7 @@ The default `scm.env_token` value is `GITHUB_TOKEN`. For non-GitHub providers, s
 The default `values.yaml` exposes these top-level inputs:
 
 - `pipelineid`: optional pipeline identifier
-- `automerge`: controls GitHub and GitHub search pull request automerge behavior
-- `merge.strategy`: pull request merge strategy, one of `auto`, `client` or `manual`, overriding `automerge` when set
+- `merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `merge.after`)
 - `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
 - `merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `labels`: labels applied on GitHub and GitHub search pull requests
@@ -55,7 +54,8 @@ The following example updates the Hugo version in `netlify.toml` and opens a pul
 
 ```yaml
 pipelineid: "hugo"
-automerge: false
+merge:
+  strategy: manual
 
 labels:
   - chore
@@ -225,7 +225,7 @@ updatecli manifest show "$OCI_REGISTRY/hugo/netlify:0.10.0"
 
 3. Confirm repository targeting values such as `owner`, `repository`, `branch`, or `search`.
 
-4. For GitHub and GitHub search, remember that `labels` and `automerge` are applied only when the policy creates GitHub pull requests.
+4. For GitHub and GitHub search, remember that `labels` and `merge` are applied only when the policy creates GitHub pull requests.
 
 ## Related Documentation
 
