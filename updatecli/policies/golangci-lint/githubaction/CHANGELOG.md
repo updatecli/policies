@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+* Fix the default pipeline name and the source name, which referred to Updatecli instead of golangci-lint
+
 ## 0.9.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field

@@ -4,7 +4,7 @@ version: "v0.103.0"
 
 sources:
     golangci-lint:
-        name: "Get latest Updatecli version"
+        name: "Get latest golangci-lint version"
         kind: "githubrelease"
         spec:
             owner: "golangci"
