@@ -182,16 +182,34 @@ updatecli pipeline apply --config updatecli.d --values values.yaml
 Consume the published bundle directly from a registry:
 
 ```sh
-updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
 
 ```sh
-updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
 
 ```sh
-updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
+
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Copy files from another git repository
+    id: file
+    policy: ghcr.io/updatecli/policies/file:0.5.0@sha256:<digest>
+    valuesinline:
+      pipelineid: file
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/file:0.5.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/file:0.5.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
 
 ## Authentication
 
@@ -223,7 +241,7 @@ updatecli manifest push \
 After publishing, reference the bundle by tag:
 
 ```sh
-updatecli manifest show "$OCI_REGISTRY/file:0.3.3"
+updatecli manifest show "$OCI_REGISTRY/file:0.5.0"
 ```
 
 ## Troubleshooting

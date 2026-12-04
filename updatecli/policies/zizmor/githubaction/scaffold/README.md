@@ -161,20 +161,38 @@ After publishing (see PUBLISH section), use the policy from a registry:
 Show the policy:
 
 ```sh
-updatecli manifest show --values values.yaml  ghcr.io/updatecli/policies/zizmor/githubaction/scaffold
+updatecli manifest show --values values.yaml  ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0
 ```
 
 Dry-run:
 
 ```sh
-updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/zizmor/githubaction/scaffold
+updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0
 ```
 
 Apply:
 
 ```sh
-updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/zizmor/githubaction/scaffold
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0
 ```
+
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Updatecli policy to scaffold a zizmor GitHub Action workflow
+    id: zizmor-scaffold
+    policy: ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0@sha256:<digest>
+    valuesinline:
+      pipelineid: zizmor-scaffold
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/zizmor/githubaction/scaffold:0.11.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
 
 ## AUTHENTICATION
 
