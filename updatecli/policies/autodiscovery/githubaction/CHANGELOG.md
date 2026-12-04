@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
+
 ## 0.5.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field

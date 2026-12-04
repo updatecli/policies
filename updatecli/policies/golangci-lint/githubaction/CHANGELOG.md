@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.9.1
+## 0.10.0
 
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Fix the default pipeline name and the source name, which referred to Updatecli instead of golangci-lint
 
 ## 0.9.0

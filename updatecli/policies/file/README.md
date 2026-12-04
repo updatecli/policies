@@ -43,8 +43,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `title`: optional pipeline title override
 - `pipelineid`: optional pipeline identifier
 - `files`: list of `{src: "", dst: ""}` pairs defining which files to copy
-- `pr.automerge`: controls pull request automerge behavior (default: `false`)
-- `pr.merge.strategy`: pull request merge strategy, one of `auto`, `client` or `manual`, overriding `pr.automerge` when set
+- `pr.merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `pr.merge.after`)
 - `pr.automerge`: deprecated, use `pr.merge.strategy: auto`. `pr.automerge: true` still enables auto-merge while `pr.merge.strategy` is empty
 - `pr.merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `pr.labels`: labels applied to pull requests
@@ -84,7 +83,8 @@ src:
   branch: "main"
 
 pr:
-  automerge: false
+  merge:
+    strategy: manual
   labels:
     - dependencies
     - chore

@@ -1,7 +1,8 @@
 # Changelog
 
-## 0.12.1
+## 0.13.0
 
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Fix the pull request title, which read "bump NodeJS" instead of "bump npm"
 
 ## 0.12.0
