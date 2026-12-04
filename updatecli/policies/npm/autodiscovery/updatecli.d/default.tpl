@@ -1,5 +1,5 @@
 name: "deps: bump NPM packages version"
-pipelineid: {{ .pipelineid }}
+pipelineid: '{{ .pipelineid }}'
 version: "0.116.0"
 
 autodiscovery:

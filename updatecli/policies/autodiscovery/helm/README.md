@@ -60,7 +60,7 @@ The following example updates Helm dependencies with patch releases only and ope
 
 ```yaml
 name: "deps(helm): bump patch dependencies"
-pipelineid: "helm/autodiscovery/patch"
+pipelineid: "helm-patch"
 groupby: individual
 merge:
   strategy: manual

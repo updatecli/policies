@@ -60,7 +60,7 @@ The following example updates GitHub Actions with minor and patch releases only 
 
 ```yaml
 name: "deps(github/actions): bump minor and patch"
-pipelineid: "github/action/autodiscovery/minor-patch"
+pipelineid: "github-action-minor-patch"
 groupby: individual
 merge:
   strategy: manual

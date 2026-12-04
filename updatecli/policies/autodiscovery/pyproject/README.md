@@ -57,7 +57,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates pyproject packages and opens one pull request per detected update:
 
 ```yaml
-pipelineid: "pyproject_autodiscovery"
+pipelineid: "pyproject"
 groupby: individual
 merge:
   strategy: manual

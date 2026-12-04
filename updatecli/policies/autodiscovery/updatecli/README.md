@@ -59,7 +59,7 @@ The following example updates discovered Updatecli targets with patch releases o
 
 ```yaml
 name: "deps(updatecli): bump patch policies"
-pipelineid: "updatecli/autodiscovery/patch"
+pipelineid: "updatecli-patch"
 groupby: individual
 merge:
   strategy: manual

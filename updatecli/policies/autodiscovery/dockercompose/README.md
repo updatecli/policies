@@ -59,7 +59,7 @@ The following example updates Docker Compose dependencies with patch releases on
 
 ```yaml
 name: "deps(dockercompose): bump patch dependencies"
-pipelineid: "dockercompose/autodiscovery/patch"
+pipelineid: "dockercompose-patch"
 groupby: individual
 merge:
   strategy: manual

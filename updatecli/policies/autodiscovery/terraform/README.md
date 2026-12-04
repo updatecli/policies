@@ -59,7 +59,7 @@ The following example updates Terraform provider/module dependencies with patch 
 
 ```yaml
 name: "deps(terraform): bump patch dependencies"
-pipelineid: "terraform/autodiscovery/patch"
+pipelineid: "terraform-patch"
 groupby: individual
 merge:
   strategy: manual

@@ -59,7 +59,7 @@ The following example updates Maven dependencies with patch releases only and op
 
 ```yaml
 name: "deps(maven): bump patch dependencies"
-pipelineid: "maven/autodiscovery/patch"
+pipelineid: "maven-patch"
 groupby: individual
 merge:
   strategy: manual

@@ -59,7 +59,7 @@ The following example updates Terragrunt module dependencies with patch releases
 
 ```yaml
 name: "deps(terragrunt): bump patch dependencies"
-pipelineid: "terragrunt/autodiscovery/patch"
+pipelineid: "terragrunt-patch"
 groupby: individual
 merge:
   strategy: manual

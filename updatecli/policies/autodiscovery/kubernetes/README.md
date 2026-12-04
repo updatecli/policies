@@ -59,7 +59,7 @@ The following example updates Kubernetes container image dependencies with patch
 
 ```yaml
 name: "deps(kubernetes): bump patch dependencies"
-pipelineid: "kubernetes/autodiscovery/patch"
+pipelineid: "kubernetes-patch"
 groupby: individual
 merge:
   strategy: manual
