@@ -1,4 +1,4 @@
-name: "deps(precommit): bump all dependencies"
+name: "deps(precommit): update all dependencies"
 #pipelineid: percommit
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

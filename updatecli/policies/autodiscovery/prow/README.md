@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Prow dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(prow): bump patch dependencies"
+name: "deps(prow): update patch dependencies"
 pipelineid: "prow-patch"
 groupby: individual
 merge:

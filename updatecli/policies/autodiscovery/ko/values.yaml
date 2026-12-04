@@ -1,4 +1,4 @@
-name: "deps(ko): bump all dependencies"
+name: "deps(ko): update all dependencies"
 #pipelineid: ko
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

@@ -2,7 +2,7 @@
 # {{ $GiteaPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: bump HUGO to {{ source "hugo" }}'
+        title: 'deps(hugo): update Hugo to {{ source "hugo" }}'
         kind: "gitea/pullrequest"
         scmid: "default"
 

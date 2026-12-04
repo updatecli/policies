@@ -37,7 +37,7 @@ Pick one:
 
 - **this policy** if you want Updatecli to own the workflow files end to end;
 - **`updatecli/githubaction`** if the workflows are yours and you only want the version
-  bumped.
+  updated.
 
 **3. The workflows require an `updatecli-compose.yaml`.** All three run `updatecli compose`,
 which exits with an error when that file is missing. This policy does **not** create one —
@@ -258,7 +258,7 @@ updatecli pipeline diff --debug --config updatecli.d --values values.yaml
 ```
 
 **A pull request is opened on every run.** Something else is rewriting the same files —
-almost always the `updatecli/githubaction` bump policy. See point 2 above.
+almost always the `updatecli/githubaction` policy. See point 2 above.
 
 **The scheduled workflow fails with a compose error.** The repository has no
 `updatecli-compose.yaml`. See point 3 above.

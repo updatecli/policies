@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Kubernetes container image dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(kubernetes): bump patch dependencies"
+name: "deps(kubernetes): update patch dependencies"
 pipelineid: "kubernetes-patch"
 groupby: individual
 merge:

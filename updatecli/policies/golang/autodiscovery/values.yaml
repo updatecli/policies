@@ -1,4 +1,4 @@
-name: "deps(golang): Bump all dependencies"
+name: "deps(golang): update all dependencies"
 pipelineid: golang-autodiscovery
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),

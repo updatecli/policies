@@ -1,4 +1,4 @@
-name: "deps(updatecli/policies): bump all policies"
+name: "deps(updatecli): update all policies"
 version: "0.116.0"
 pipelineid: '{{ .pipelineid }}'
 

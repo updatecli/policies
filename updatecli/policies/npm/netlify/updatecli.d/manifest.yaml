@@ -1,10 +1,10 @@
-name : 'deps: Bump NPM version in Netlify configuration'
+name : 'deps(npm): update npm in Netlify configuration'
 pipelineid: '{{ .pipelineid }}'
 version: "0.116.0"
 
 sources:
     npm:
-        name: "Get latest NPM version"
+        name: "Get latest npm version"
         kind: "githubrelease"
         spec:
             owner: "npm"
@@ -18,7 +18,7 @@ sources:
             - trimprefix: v
 targets:
     netlify:
-        name: 'deps: update NPM used by Netlify to {{ source "npm" }}'
+        name: 'deps(npm): update npm in Netlify configuration to {{ source "npm" }}'
         kind: file
         disablesourceinput: true
         spec:

@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Docker Compose dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(dockercompose): bump patch dependencies"
+name: "deps(dockercompose): update patch dependencies"
 pipelineid: "dockercompose-patch"
 groupby: individual
 merge:

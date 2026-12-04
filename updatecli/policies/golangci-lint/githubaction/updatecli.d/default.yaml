@@ -17,7 +17,7 @@ sources:
 
 targets:
     githubaction:
-        name: 'deps: bump golangci-lint in GitHub Action to {{ source "golangci-lint" }}'
+        name: 'deps(golangci-lint): update golangci-lint in GitHub Actions workflows to {{ source "golangci-lint" }}'
         kind: yaml
         spec:
             engine: yamlpath 

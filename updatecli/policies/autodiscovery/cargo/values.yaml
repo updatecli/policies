@@ -1,4 +1,4 @@
-name: "deps(cargo): bump all dependencies"
+name: "deps(cargo): update all dependencies"
 
 # pipelineid: cargo
 # merge.strategy sets how pull requests are merged: empty or 'manual' never

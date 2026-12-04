@@ -58,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Rancher Fleet dependencies with patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(rancher/fleet): bump patch dependencies"
+name: "deps(rancher-fleet): update patch dependencies"
 pipelineid: "rancher-fleet-patch"
 groupby: individual
 merge:

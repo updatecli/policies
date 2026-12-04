@@ -2,7 +2,7 @@
 # {{ $GitlabPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: bump golangci-lint to {{ source "golangci-lint" }}'
+        title: 'deps(golangci-lint): update golangci-lint to {{ source "golangci-lint" }}'
         kind: "gitlab/mergerequest"
         scmid: "default"
 

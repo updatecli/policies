@@ -2,7 +2,7 @@
 # {{ $GitlabPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: Bump Golang version to {{ source "golang" }}'
+        title: 'deps(golang): update Go to {{ source "golang" }}'
         kind: "gitlab/mergerequest"
         scmid: "default"
 

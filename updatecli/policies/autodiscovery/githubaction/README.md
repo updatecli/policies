@@ -59,7 +59,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates GitHub Actions with minor and patch releases only and opens one pull request per detected update:
 
 ```yaml
-name: "deps(github/actions): bump minor and patch"
+name: "deps(githubaction): update minor and patch versions"
 pipelineid: "github-action-minor-patch"
 groupby: individual
 merge:

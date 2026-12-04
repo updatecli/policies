@@ -41,7 +41,7 @@ The default `scm.env_token` value is `GITHUB_TOKEN`. For non-GitHub providers, s
 
 The default `values.yaml` exposes these top-level inputs:
 
-- `name`: pipeline name (default: `deps: Bump Golang version`)
+- `name`: pipeline name (default: `deps(golang): update Go version`)
 - `pipelineid`: optional pipeline identifier
 - `merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `merge.after`)
 - `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
@@ -54,7 +54,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates Golang and opens a pull request:
 
 ```yaml
-name: "deps: Bump Golang version"
+name: "deps(golang): update Go version"
 pipelineid: "golang-version"
 merge:
   strategy: manual

@@ -5,7 +5,7 @@
 # {{ $GitHubRepositoryList := env "GITHUB_REPOSITORY" | split "/"}}
 actions:
     default:
-        title: 'deps: Bump Golang version to {{ source "golang" }}'
+        title: 'deps(golang): update Go to {{ source "golang" }}'
         kind: "github/pullrequest"
         spec:
             merge:
