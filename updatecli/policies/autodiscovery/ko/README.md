@@ -59,7 +59,7 @@ The following example updates Ko container image dependencies with patch release
 
 ```yaml
 name: "deps(ko): bump patch dependencies"
-pipelineid: "ko/autodiscovery/patch"
+pipelineid: "ko-patch"
 groupby: individual
 merge:
   strategy: manual

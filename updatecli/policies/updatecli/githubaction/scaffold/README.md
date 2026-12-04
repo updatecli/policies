@@ -146,8 +146,7 @@ scm:
   email: bot@example.com
   limit: 5
 
-pipelineid: "scaffold_updatecli"
-
+pipelineid: "updatecli-scaffold"
 gha:
   auth: token
   golang:

@@ -59,7 +59,7 @@ The following example updates pre-commit hook dependencies with patch releases o
 
 ```yaml
 name: "deps(precommit): bump patch dependencies"
-pipelineid: "precommit/autodiscovery/patch"
+pipelineid: "precommit-patch"
 groupby: individual
 merge:
   strategy: manual

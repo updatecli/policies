@@ -57,7 +57,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example keeps all policy updates grouped into a single pull request:
 
 ```yaml
-pipelineid: "updatecli_policies"
+pipelineid: "updatecli-policies"
 groupby: all
 merge:
   strategy: manual

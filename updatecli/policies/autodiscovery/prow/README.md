@@ -59,7 +59,7 @@ The following example updates Prow dependencies with patch releases only and ope
 
 ```yaml
 name: "deps(prow): bump patch dependencies"
-pipelineid: "prow/autodiscovery/patch"
+pipelineid: "prow-patch"
 groupby: individual
 merge:
   strategy: manual

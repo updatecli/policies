@@ -60,7 +60,7 @@ The following example updates Go dependencies with patch releases only and opens
 
 ```yaml
 name: "deps(golang): bump patch dependencies"
-pipelineid: "golang/autodiscovery/patch"
+pipelineid: "golang-patch"
 groupby: individual
 merge:
   strategy: manual

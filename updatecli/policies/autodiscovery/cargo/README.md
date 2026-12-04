@@ -59,7 +59,7 @@ The following example updates cargo crate dependencies with patch releases only 
 
 ```yaml
 name: "deps(cargo): bump patch dependencies"
-pipelineid: "cargo/autodiscovery/patch"
+pipelineid: "cargo-patch"
 groupby: individual
 merge:
   strategy: manual

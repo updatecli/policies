@@ -59,7 +59,7 @@ The following example updates Rancher Fleet dependencies with patch releases onl
 
 ```yaml
 name: "deps(rancher/fleet): bump patch dependencies"
-pipelineid: "rancher/fleet/autodiscovery/patch"
+pipelineid: "rancher-fleet-patch"
 groupby: individual
 merge:
   strategy: manual

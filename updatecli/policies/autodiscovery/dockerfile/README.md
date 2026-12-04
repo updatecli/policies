@@ -59,7 +59,7 @@ The following example updates Dockerfile base image dependencies with patch rele
 
 ```yaml
 name: "deps(dockerfile): bump patch dependencies"
-pipelineid: "dockerfile/autodiscovery/patch"
+pipelineid: "dockerfile-patch"
 groupby: individual
 merge:
   strategy: manual

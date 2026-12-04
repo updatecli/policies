@@ -60,7 +60,7 @@ The following example updates NPM dependencies with patch releases only and open
 
 ```yaml
 name: "deps(npm): bump patch dependencies"
-pipelineid: "npm/autodiscovery/patch"
+pipelineid: "npm-patch"
 groupby: individual
 merge:
   strategy: manual

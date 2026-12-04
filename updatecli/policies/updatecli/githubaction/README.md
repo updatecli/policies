@@ -57,7 +57,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates the Updatecli action reference and version in all workflow files and opens a pull request:
 
 ```yaml
-pipelineid: "updatecli_gha"
+pipelineid: "updatecli-githubaction"
 merge:
   strategy: manual
 

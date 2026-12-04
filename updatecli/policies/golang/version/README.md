@@ -55,7 +55,7 @@ The following example updates Golang and opens a pull request:
 
 ```yaml
 name: "deps: Bump Golang version"
-pipelineid: "golang/version"
+pipelineid: "golang-version"
 merge:
   strategy: manual
 

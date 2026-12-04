@@ -59,7 +59,7 @@ The following example updates Flux-discovered dependencies with patch releases o
 
 ```yaml
 name: "deps(flux): bump patch dependencies"
-pipelineid: "flux/autodiscovery/patch"
+pipelineid: "flux-patch"
 groupby: individual
 merge:
   strategy: manual

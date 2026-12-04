@@ -50,8 +50,7 @@ scm:
   limit: 0  # 0 = no limit
 
 # Optional: Override pipelineId
-pipelineid: "gha_typos"
-
+pipelineid: "typos-githubaction"
 # Optional: pull request merge strategy, 'auto', 'client' or 'manual'
 #merge:
 #  strategy: auto

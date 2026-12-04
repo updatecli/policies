@@ -59,7 +59,7 @@ The following example updates Helmfile chart dependencies with patch releases on
 
 ```yaml
 name: "deps(helmfile): bump patch dependencies"
-pipelineid: "helmfile/autodiscovery/patch"
+pipelineid: "helmfile-patch"
 groupby: individual
 merge:
   strategy: manual

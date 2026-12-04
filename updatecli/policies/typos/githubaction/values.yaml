@@ -41,7 +41,7 @@ scm:
 # Example: to disable SCM during local dry-runs, set `scm.enabled: false`.
 #
 
-pipelineid: gha_typos
+pipelineid: typos-githubaction
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
 # 'client' lets Updatecli merge once the pull request is older than merge.after.

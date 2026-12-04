@@ -56,7 +56,7 @@ The default `values.yaml` exposes these top-level inputs:
 The following example updates npm packages and opens one pull request per detected update:
 
 ```yaml
-pipelineid: "npm_autodiscovery"
+pipelineid: "npm-autodiscovery"
 groupby: individual
 merge:
   strategy: manual

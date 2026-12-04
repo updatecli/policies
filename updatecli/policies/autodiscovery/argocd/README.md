@@ -59,7 +59,7 @@ The following example updates argocd-discovered dependencies with patch releases
 
 ```yaml
 name: "deps(argocd): bump patch dependencies"
-pipelineid: "argocd/autodiscovery/patch"
+pipelineid: "argocd-patch"
 groupby: individual
 merge:
   strategy: manual

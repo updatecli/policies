@@ -2,6 +2,7 @@
 
 ## 0.11.0
 
+* Rename the default `pipelineid` from `scaffold_zizmor` to `zizmor-scaffold`, in kebab-case. Pull requests opened under the old id are not reused: close them, or set `pipelineid: scaffold_zizmor` to keep them
 * Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 
 ## 0.10.0

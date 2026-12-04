@@ -1,6 +1,6 @@
 name: "deps(cargo): bump all dependencies"
 
-# pipelineid: cargo/autodiscovery
+# pipelineid: cargo
 # merge.strategy sets how pull requests are merged: empty or 'manual' never
 # merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
 # 'client' lets Updatecli merge once the pull request is older than merge.after.
