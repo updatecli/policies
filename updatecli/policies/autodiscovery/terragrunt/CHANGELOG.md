@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1
+
+* Fix the default pipeline name, which read "bump all policies" instead of "bump all dependencies"
+
 ## 0.7.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field
