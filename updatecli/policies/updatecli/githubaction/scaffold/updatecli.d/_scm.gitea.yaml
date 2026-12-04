@@ -3,7 +3,7 @@
 # and are not full standalone documents unless you explicitly make them so
 # (for example by adding a leading `---` and providing all required fields).
 #
-# The Gitea pull request action does not support labels, automerge, mergemethod
+# The Gitea pull request action does not support labels, merge, mergemethod
 # or parent: those settings are silently ignored for `scm.kind: gitea`.
 
 # {{ if and .scm.enabled ( eq .scm.kind "gitea" ) }}

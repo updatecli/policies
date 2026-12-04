@@ -5,6 +5,7 @@
 * Run `updatecli compose validate` before `updatecli compose diff` in the generated test workflow, so an invalid compose file or manifest fails with a clear error
 * Add the `gha.test.strict` value, off by default, to run that validation with `--strict`
 * Run the test workflow's `updatecli compose diff` with `--disable-changelog`, since a dry run reads no changelog
+* Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release
 * Set the SCM `token` only when `scm.token` or the variable named by `scm.env_token` holds one, and drop the `GITHUB_TOKEN` default of `scm.env_token`. Updatecli then reads `UPDATECLI_GITHUB_TOKEN`, a GitHub App or `GITHUB_TOKEN` by itself, and a Gitea SCM no longer picks up `GITHUB_TOKEN` over `UPDATECLI_GITEA_TOKEN`
 * Remove the literal token example from `values.yaml`
 * Read `GITHUB_ACTOR` instead of an empty `env ""` lookup for the default `user` of the GitHub SCM
