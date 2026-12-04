@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+* Remove the `actionid` key from the `go.mod` target, which targets do not support and strict validation rejects
+
 ## 0.9.0
 
 * Add the `merge.strategy` and `merge.after` values, replacing the deprecated `automerge` field
