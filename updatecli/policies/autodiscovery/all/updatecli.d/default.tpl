@@ -52,7 +52,7 @@ scms:
       repository: '{{ default $GitHubRepositoryList._1 .scm.repository }}'
       # {{ $GitHubPAT := env "GITHUB_TOKEN"}}
       token: '{{ default $GitHubPAT .scm.token }}'
-      # {{ $GitHubUsername := env "GITHUB_ACTOR"}}}
+      # {{ $GitHubUsername := env "GITHUB_ACTOR"}}
       username: '{{ default $GitHubUsername .scm.username }}'
       branch: '{{ .scm.branch }}'
 #{{ if .scm.commitusingapi }}
