@@ -29,7 +29,7 @@ scm:
 
 versionpattern: ">0.0.0-0"
 
-## The Github settings is used to retrieve the latest NodeJS version
+## The GitHub settings are used to retrieve the latest updatecli-action version
 github:
   # token: ""
   env_token: "GITHUB_TOKEN"
