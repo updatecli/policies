@@ -1,7 +1,8 @@
 # Changelog 
 
-## 0.7.1
+## 0.8.0
 
+* Add `pipeline.labels` to set labels on the pipeline, `ecosystem: all` and `policy: autodiscovery` by default
 * Reword the pipeline name and pull request title: "update ... to" instead of "bump", with a lowercase conventional-commit scope
 * Render `scms` only when an SCM is configured, so the manifest stays valid outside GitHub Actions with `scm.enabled` false
 

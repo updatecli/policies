@@ -56,3 +56,9 @@ scm:
   # Specify your GitHub Branch name to target
   # branch: "main"
   # commitusingapi: false
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "all"
+    policy: "autodiscovery"

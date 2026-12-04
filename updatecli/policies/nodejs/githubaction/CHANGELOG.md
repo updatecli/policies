@@ -2,6 +2,7 @@
 
 ## 0.13.0
 
+* Add `pipeline.labels` to set labels on the pipeline, `ecosystem: nodejs` and `policy: githubaction` by default
 * Reword the pipeline name and pull request title: "update ... to" instead of "bump", with a lowercase conventional-commit scope
 * Declare Updatecli 0.116.0 as the minimum version, which `merge.strategy` needs
 * Deprecate the `automerge` value: set `merge.strategy` to `auto` instead of `automerge: true`. `automerge: true` still enables auto-merge while `merge.strategy` is empty, and will be removed in a future release

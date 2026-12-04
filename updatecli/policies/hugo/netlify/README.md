@@ -43,6 +43,7 @@ The default `values.yaml` exposes these top-level inputs:
 - `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
 - `merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `labels`: labels applied on GitHub and GitHub search pull requests
+- `pipeline.labels`: labels set on the pipeline, to select it with `--labels` (default: `ecosystem: hugo`, `policy: netlify`)
 - `scm`: optional SCM configuration used to open pull requests
 - `versionpattern`: semver pattern used to filter releases (default: `*`)
 - `github.env_token`: environment variable name holding the GitHub token (default: `GITHUB_TOKEN`)
