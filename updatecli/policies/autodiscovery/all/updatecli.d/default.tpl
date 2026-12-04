@@ -36,8 +36,8 @@ autodiscovery:
     terraform:
 {{ .crawlers.terraform.spec | toYaml | indent 6 }}
 
-scms:
 {{ if or (.scm.enabled) (env "GITHUB_REPOSITORY") }}
+scms:
   default:
     kind: "github"
     spec:

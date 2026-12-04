@@ -1,5 +1,9 @@
 # Changelog 
 
+## 0.7.1
+
+* Render `scms` only when an SCM is configured, so the manifest stays valid outside GitHub Actions with `scm.enabled` false
+
 ## 0.7.0
 
 * Allow to opt out `scm.email`.
