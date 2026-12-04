@@ -1,4 +1,4 @@
-name: "deps(cargo): bump all policies"
+name: "deps(cargo): bump all dependencies"
 
 # pipelineid: cargo/autodiscovery
 automerge: false
