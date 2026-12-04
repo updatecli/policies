@@ -225,6 +225,24 @@ updatecli pipeline diff  --values values.yaml ghcr.io/updatecli/policies/updatec
 updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:<version>@sha256:<digest>
 ```
 
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Updatecli policy to scaffold and maintain the Updatecli GitHub Action workflows
+    id: updatecli-scaffold
+    policy: ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.5.0@sha256:<digest>
+    valuesinline:
+      pipelineid: updatecli-scaffold
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.5.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/updatecli/githubaction/scaffold:0.5.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
+
 ## Customisation
 
 ### Modify the generated workflows
