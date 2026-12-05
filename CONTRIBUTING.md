@@ -44,8 +44,8 @@ Common commands:
 | Action | Command |
 | --- | --- |
 | Inspect | `updatecli manifest show --config updatecli.d --values values.yaml` |
-| Dry-run | `updatecli diff --config ghcr.io/updatecli/policies/<path>:<version>` |
-| Apply | `updatecli apply --config ghcr.io/updatecli/policies/<path>:<version>` |
+| Dry-run | `updatecli pipeline diff ghcr.io/updatecli/policies/<path>:<version>` |
+| Apply | `updatecli pipeline apply ghcr.io/updatecli/policies/<path>:<version>` |
 
 ### Authentication
 
