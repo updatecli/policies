@@ -15,7 +15,7 @@ jobs:
       - name: Setup updatecli
         uses: updatecli/updatecli-action@61b386bb42dc7da99f679617a8139e0f167172df # v3.13.0
       - name: Setup releasepost
-        uses: updatecli/releasepost-action@864390bddae97db06ee881ab4a08d159b4464643 # v0.5.0
+        uses: updatecli/releasepost-action@e139e9250aeb1ca3c5cfa5f36a260ddb1ec251b7 # v0.6.0
       - name: Validate
         run: make test
       - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
