@@ -1,5 +1,6 @@
-name: "deps(updatecli/policies): bump all policies"
-pipelineid: {{ .pipelineid }}
+name: "deps(updatecli): update all policies"
+version: "0.116.0"
+pipelineid: '{{ .pipelineid }}'
 
 autodiscovery:
   groupby: {{ .groupby }}

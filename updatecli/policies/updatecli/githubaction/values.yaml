@@ -1,6 +1,9 @@
-pipelineid: updatecli_gha
-automerge: false
-# merge.strategy overrides automerge: one of 'auto', 'client' or 'manual'.
+pipelineid: updatecli-githubaction
+# merge.strategy sets how pull requests are merged: empty or 'manual' never
+# merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
+# 'client' lets Updatecli merge once the pull request is older than merge.after.
+# merge.after is a Go duration such as '24h', used only with 'client'.
+# The deprecated 'automerge: true' still means 'auto' while merge.strategy is empty.
 merge:
   strategy: ""
   after: ""
@@ -26,7 +29,7 @@ scm:
 
 versionpattern: ">0.0.0-0"
 
-## The Github settings is used to retrieve the latest NodeJS version
+## The GitHub settings are used to retrieve the latest updatecli-action version
 github:
   # token: ""
   env_token: "GITHUB_TOKEN"

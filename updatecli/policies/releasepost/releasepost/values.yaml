@@ -1,6 +1,9 @@
 pipelineid: releasepost
-automerge: false
-# merge.strategy overrides automerge: one of 'auto', 'client' or 'manual'.
+# merge.strategy sets how pull requests are merged: empty or 'manual' never
+# merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
+# 'client' lets Updatecli merge once the pull request is older than merge.after.
+# merge.after is a Go duration such as '24h', used only with 'client'.
+# The deprecated 'automerge: true' still means 'auto' while merge.strategy is empty.
 merge:
   strategy: ""
   after: ""
@@ -29,6 +32,12 @@ scm:
   # commitusingapi: false
 
   limit: 3
-## The Github settings is used to retrieve the latest NodeJS version
+## env_token names the variable holding the GitHub token passed to releasepost
 github:
   env_token: "GITHUB_TOKEN"
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "releasepost"
+    policy: "releasepost"

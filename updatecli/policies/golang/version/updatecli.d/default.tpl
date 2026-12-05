@@ -1,24 +1,23 @@
 name: '{{ .name }}'
 pipelineid: '{{ .pipelineid }}'
-version: v0.103.0
+version: "0.116.0"
 
 sources:
     golang:
-        name: Get latest Golang version
+        name: Get latest Go version
         kind: golang
 
 targets:
     go.mod:
-        name: 'deps(gomod): Bump Golang version to {{ source "golang" }}'
+        name: 'deps(golang): update Go in go.mod to {{ source "golang" }}'
         kind: golang/gomod
 # {{ if .scm.enabled }}
         scmid: default
-        actionid: default
 # {{ end }}
         sourceid: golang
 
     github-action:
-        name: 'deps(github-action): Bump Golang version to {{ source "golang" }}'
+        name: 'deps(golang): update Go in GitHub Actions workflows to {{ source "golang" }}'
         kind: yaml
         spec:
             engine: yamlpath    

@@ -36,8 +36,8 @@ autodiscovery:
     terraform:
 {{ .crawlers.terraform.spec | toYaml | indent 6 }}
 
-scms:
 {{ if or (.scm.enabled) (env "GITHUB_REPOSITORY") }}
+scms:
   default:
     kind: "github"
     spec:
@@ -52,7 +52,7 @@ scms:
       repository: '{{ default $GitHubRepositoryList._1 .scm.repository }}'
       # {{ $GitHubPAT := env "GITHUB_TOKEN"}}
       token: '{{ default $GitHubPAT .scm.token }}'
-      # {{ $GitHubUsername := env "GITHUB_ACTOR"}}}
+      # {{ $GitHubUsername := env "GITHUB_ACTOR"}}
       username: '{{ default $GitHubUsername .scm.username }}'
       branch: '{{ .scm.branch }}'
 #{{ if .scm.commitusingapi }}

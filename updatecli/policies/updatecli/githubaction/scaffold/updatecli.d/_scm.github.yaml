@@ -4,15 +4,16 @@
 # (for example by adding a leading `---` and providing all required fields).
 
 # {{ if and .scm.enabled ( eq .scm.kind "github" ) }}
-# {{ $GitHubUser := env ""}}
+# {{ $GitHubUser := env "GITHUB_ACTOR"}}
 # {{ $GitHubUsername := env "GITHUB_ACTOR"}}
-# {{ $GitHubPAT := env .scm.env_token }}
+# {{ $Token := "" }}
+# {{ if .scm.token }}{{ $Token = .scm.token }}{{ else if .scm.env_token }}{{ $Token = env .scm.env_token }}{{ end }}
 # {{ $GitHubRepositoryList := env "GITHUB_REPOSITORY" | split "/"}}
 actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'install Updatecli gha workflows {{ source "updatecli-version" }}'
+      title: 'ci(updatecli): install Updatecli workflows with Updatecli {{ source "updatecli-version" }}'
       merge:
         strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'
         # {{ if .merge.after }}
@@ -41,7 +42,10 @@ scms:
       # {{ end }}
       owner: "{{ default $GitHubRepositoryList._0 .scm.owner }}"
       repository: "{{ default $GitHubRepositoryList._1 .scm.repository }}"
-      token: "{{ default $GitHubPAT .scm.token }}"
+      # Without a token here, Updatecli reads UPDATECLI_GITHUB_TOKEN, a GitHub App or GITHUB_TOKEN.
+      # {{ if $Token }}
+      token: "{{ $Token }}"
+      # {{ end }}
       username: "{{ default $GitHubUsername  .scm.username }}"
       #{{ if .scm.branch }}
       branch: "{{ .scm.branch }}"

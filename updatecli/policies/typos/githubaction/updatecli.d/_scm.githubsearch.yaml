@@ -6,7 +6,7 @@ actions:
   default:
     kind: "github/pullrequest"
     spec:
-      title: 'install typos gha action {{ source "typos-action" }}'
+      title: 'ci(typos): install typos workflow with crate-ci/typos {{ source "typos-action" }}'
       merge:
         strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'
         # {{ if .merge.after }}

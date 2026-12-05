@@ -1,6 +1,9 @@
 pipelineid: golangci-lint
-automerge: false
-# merge.strategy overrides automerge: one of 'auto', 'client' or 'manual'.
+# merge.strategy sets how pull requests are merged: empty or 'manual' never
+# merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
+# 'client' lets Updatecli merge once the pull request is older than merge.after.
+# merge.after is a Go duration such as '24h', used only with 'client'.
+# The deprecated 'automerge: true' still means 'auto' while merge.strategy is empty.
 merge:
   strategy: ""
   after: ""
@@ -24,13 +27,19 @@ scm:
   # branch: main
 
   limit: 3
-name: 'deps: Updatecli version used by GitHub action'
+name: 'deps(golangci-lint): update golangci-lint in GitHub Actions workflows'
 
 versionpattern: "*"
 
-## The Github settings is used to retrieve the latest NodeJS version
+## The GitHub settings are used to retrieve the latest golangci-lint version
 github:
   #token: ""
   env_token: "GITHUB_TOKEN"
   #username: ""
   env_username: "GITHUB_ACTOR"
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "golangci-lint"
+    policy: "githubaction"

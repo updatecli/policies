@@ -43,10 +43,11 @@ The default `values.yaml` exposes these top-level inputs:
 - `title`: optional pipeline title override
 - `pipelineid`: optional pipeline identifier
 - `files`: list of `{src: "", dst: ""}` pairs defining which files to copy
-- `pr.automerge`: controls pull request automerge behavior (default: `false`)
-- `pr.merge.strategy`: pull request merge strategy, one of `auto`, `client` or `manual`, overriding `pr.automerge` when set
+- `pr.merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `pr.merge.after`)
+- `pr.automerge`: deprecated, use `pr.merge.strategy: auto`. `pr.automerge: true` still enables auto-merge while `pr.merge.strategy` is empty
 - `pr.merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `pr.labels`: labels applied to pull requests
+- `pipeline.labels`: labels set on the pipeline, to select it with `--labels` (default: `ecosystem: file`, `policy: file`)
 - `scm`: destination repository SCM configuration
   - `kind`: SCM provider (`github`, `gitea`, `bitbucket`, `gitlab`, `stash`)
   - `commitusingapi`: commit via the provider API rather than git (default: `true`, GitHub only)
@@ -57,7 +58,7 @@ The default `values.yaml` exposes these top-level inputs:
   - `repository`: repository name
   - `branch`: target branch
   - `username`: SCM username for authentication
-  - `commitmessage`: structured commit message (`type`, `title`, `body`, `scope`, etc.)
+  - `commitmessage`: structured commit message (`type`, `scope`, `body`, `footers`, `hidecredit`)
 - `src`: source repository
   - `url`: git clone URL of the source repository
   - `branch`: branch to read files from
@@ -82,7 +83,8 @@ src:
   branch: "main"
 
 pr:
-  automerge: false
+  merge:
+    strategy: manual
   labels:
     - dependencies
     - chore
@@ -180,16 +182,34 @@ updatecli pipeline apply --config updatecli.d --values values.yaml
 Consume the published bundle directly from a registry:
 
 ```sh
-updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
 
 ```sh
-updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
 
 ```sh
-updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/file:0.3.3
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/file:0.5.0
 ```
+
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Copy files from another git repository
+    id: file
+    policy: ghcr.io/updatecli/policies/file:0.5.0@sha256:<digest>
+    valuesinline:
+      pipelineid: file
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/file:0.5.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/file:0.5.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
 
 ## Authentication
 
@@ -221,7 +241,7 @@ updatecli manifest push \
 After publishing, reference the bundle by tag:
 
 ```sh
-updatecli manifest show "$OCI_REGISTRY/file:0.3.3"
+updatecli manifest show "$OCI_REGISTRY/file:0.5.0"
 ```
 
 ## Troubleshooting

@@ -1,6 +1,6 @@
-name: "deps: bump Updatecli GH action"
+name: "deps(updatecli): update updatecli-action in GitHub Actions workflows"
 pipelineid: "{{ .pipelineid }}"
-version: v0.103.0
+version: "0.116.0"
 
 sources:
   updatecli:
@@ -32,7 +32,7 @@ sources:
 
 targets:
   githubaction:
-    name: 'deps: update Updatecli used by Github Action to {{ source "updatecli" }}'
+    name: 'deps(updatecli): update updatecli-action to {{ source "updatecli" }}'
     kind: yaml
     disablesourceinput: true
     spec:

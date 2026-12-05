@@ -1,10 +1,10 @@
-name : 'deps: Bump HUGO version in Netlify configuration'
+name : 'deps(hugo): update Hugo in Netlify configuration'
 pipelineid: '{{ .pipelineid }}'
-version: v0.103.0
+version: "0.116.0"
 
 sources:
     hugo:
-        name: "Get latest hugo version"
+        name: "Get latest Hugo version"
         kind: "githubrelease"
         spec:
             owner: "gohugoio"
@@ -18,7 +18,7 @@ sources:
             - trimprefix: v
 targets:
     netlify:
-        name: 'deps: update hugo used by Netlify to {{ source "hugo" }}'
+        name: 'deps(hugo): update Hugo in Netlify configuration to {{ source "hugo" }}'
         kind: file
         disablesourceinput: true
         spec:

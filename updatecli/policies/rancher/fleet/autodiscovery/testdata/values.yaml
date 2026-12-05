@@ -1,5 +1,4 @@
-pipelineid: golang
-automerge: false
+pipelineid: rancher-fleet
 
 scm:
   enabled: true

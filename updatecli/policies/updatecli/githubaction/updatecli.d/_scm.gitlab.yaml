@@ -4,7 +4,7 @@ actions:
     default:
         kind: "gitlab/mergerequest"
         scmid: "default"
-        title: 'deps: bump Updatecli GH action to {{ source "updatecli" }}'
+        title: 'deps(updatecli): update Updatecli in GitHub Actions workflows'
 
 scms:
     default:

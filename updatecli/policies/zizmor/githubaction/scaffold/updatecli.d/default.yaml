@@ -1,4 +1,4 @@
-name: Install Zizmor GitHub action workflow
+name: "ci(zizmor): install zizmor GitHub Actions workflow"
 pipelineid: "{{ .pipelineid }}"
 # manifest:// paths need Updatecli v0.126.0 or later.
 version: "v0.126.0"

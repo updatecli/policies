@@ -1,0 +1,6 @@
+# {{ if .pipeline.labels }}
+labels:
+  #{{- range $key, $value := .pipeline.labels }}
+  '{{ $key }}': '{{ $value }}'
+  #{{- end }}
+# {{ end }}

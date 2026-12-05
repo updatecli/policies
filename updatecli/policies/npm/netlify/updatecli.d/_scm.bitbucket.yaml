@@ -2,7 +2,7 @@
 # {{ $GitbucketPAT := env .scm.env_token }}
 actions:
     default:
-        title: 'deps: bump NodeJS to {{ source "npm" }}'
+        title: 'deps(npm): update npm to {{ source "npm" }}'
         kind: "bitbucket/pullrequest"
         scmid: "default"
 

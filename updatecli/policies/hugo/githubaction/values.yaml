@@ -1,6 +1,9 @@
 pipelineid: hugo
-automerge: false
-# merge.strategy overrides automerge: one of 'auto', 'client' or 'manual'.
+# merge.strategy sets how pull requests are merged: empty or 'manual' never
+# merges, 'auto' enables GitHub auto-merge (needs branch protection rules),
+# 'client' lets Updatecli merge once the pull request is older than merge.after.
+# merge.after is a Go duration such as '24h', used only with 'client'.
+# The deprecated 'automerge: true' still means 'auto' while merge.strategy is empty.
 merge:
   strategy: ""
   after: ""
@@ -26,9 +29,15 @@ scm:
   limit: 3
 versionpattern: "*"
 
-## The Github settings is used to retrieve the latest NodeJS version
+## The GitHub settings are used to retrieve the latest Hugo version
 github:
   #token: ""
   env_token: "GITHUB_TOKEN"
   #username: ""
   env_username: "GITHUB_ACTOR"
+
+## pipeline.labels sets labels on the pipeline, to select it with --labels
+pipeline:
+  labels:
+    ecosystem: "hugo"
+    policy: "githubaction"

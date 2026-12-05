@@ -6,7 +6,7 @@
 actions:
     default:
         kind: "github/pullrequest"
-        title: 'deps: bump Updatecli GH action to {{ source "updatecli" }}'
+        title: 'deps(updatecli): update Updatecli in GitHub Actions workflows'
         spec:
             merge:
                 strategy: '{{ if .merge.strategy }}{{ .merge.strategy }}{{ else if .automerge }}auto{{ else }}manual{{ end }}'

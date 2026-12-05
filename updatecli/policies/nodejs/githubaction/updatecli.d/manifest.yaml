@@ -1,10 +1,10 @@
-name : 'deps: Bump Node version in GitHub action workflows'
+name : 'deps(nodejs): update Node.js in GitHub Actions workflows'
 pipelineid: '{{ .pipelineid }}'
-version: v0.103.0
+version: "0.116.0"
 
 sources:
     majornodeversion:
-        name: "Get latest NodeJS version"
+        name: "Get latest Node.js version"
         kind: "githubrelease"
         transformers:
             - trimprefix: v
@@ -20,7 +20,7 @@ sources:
                 kind: "semver"
                 pattern: '{{ .versionpattern }}'
     node:
-        name: "Get latest NodeJS version"
+        name: "Get latest Node.js version"
         kind: "githubrelease"
         spec:
             owner: "nodejs"
@@ -34,7 +34,7 @@ sources:
             - trimprefix: v
 targets:
     githubaction:
-        name: 'deps: update Node used by Github Action to {{ source "node" }}'
+        name: 'deps(nodejs): update Node.js in GitHub Actions workflows to {{ source "node" }}'
         kind: file
         disablesourceinput: true
         spec:

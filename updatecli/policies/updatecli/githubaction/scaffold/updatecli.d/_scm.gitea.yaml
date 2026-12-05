@@ -3,16 +3,21 @@
 # and are not full standalone documents unless you explicitly make them so
 # (for example by adding a leading `---` and providing all required fields).
 #
-# The Gitea pull request action does not support labels, automerge, mergemethod
+# The Gitea pull request action does not support labels, merge, mergemethod
 # or parent: those settings are silently ignored for `scm.kind: gitea`.
 
 # {{ if and .scm.enabled ( eq .scm.kind "gitea" ) }}
-# {{ $GiteaPAT := env .scm.env_token }}
+# {{ $Token := "" }}
+# {{ if .scm.token }}{{ $Token = .scm.token }}{{ else if .scm.env_token }}{{ $Token = env .scm.env_token }}{{ end }}
 actions:
   default:
     kind: "gitea/pullrequest"
     spec:
-      title: 'install Updatecli gha workflows {{ source "updatecli-version" }}'
+      # Same as the scm below. Updatecli fills them in at run time, but validation requires them.
+      url: "{{ .scm.url }}"
+      owner: "{{ .scm.owner }}"
+      repository: "{{ .scm.repository }}"
+      title: 'ci(updatecli): install Updatecli workflows with Updatecli {{ source "updatecli-version" }}'
       body: "{{ .description }}"
     scmid: "default"
 
@@ -30,7 +35,10 @@ scms:
       # {{ end }}
       owner: "{{ .scm.owner }}"
       repository: "{{ .scm.repository }}"
-      token: "{{ default $GiteaPAT .scm.token }}"
+      # Without a token here, Updatecli reads UPDATECLI_GITEA_TOKEN.
+      # {{ if $Token }}
+      token: "{{ $Token }}"
+      # {{ end }}
       username: "{{ .scm.username }}"
       # {{ if .scm.branch }}
       branch: "{{ .scm.branch }}"

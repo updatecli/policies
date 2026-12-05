@@ -50,8 +50,7 @@ scm:
   limit: 0  # 0 = no limit
 
 # Optional: Override pipelineId
-pipelineid: "gha_typos"
-
+pipelineid: "typos-githubaction"
 # Optional: pull request merge strategy, 'auto', 'client' or 'manual'
 #merge:
 #  strategy: auto
@@ -104,20 +103,38 @@ After publishing (see PUBLISH section), use the policy from a registry:
 Show the policy:
 
 ```sh
-updatecli manifest show --values values.yaml  ghcr.io/updatecli/policies/typos/githubaction
+updatecli manifest show --values values.yaml  ghcr.io/updatecli/policies/typos/githubaction:0.4.0
 ```
 
 Dry-run:
 
 ```sh
-updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/typos/githubaction
+updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/typos/githubaction:0.4.0
 ```
 
 Apply:
 
 ```sh
-updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/typos/githubaction
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/typos/githubaction:0.4.0
 ```
+
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Updatecli policy to scaffold a typos GitHub Action workflow
+    id: typos-githubaction
+    policy: ghcr.io/updatecli/policies/typos/githubaction:0.4.0@sha256:<digest>
+    valuesinline:
+      pipelineid: typos-githubaction
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/typos/githubaction:0.4.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/typos/githubaction:0.4.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
 
 ## AUTHENTICATION
 

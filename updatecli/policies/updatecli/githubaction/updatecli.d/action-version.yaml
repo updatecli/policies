@@ -1,6 +1,6 @@
-name: "deps: Updatecli version used by GitHub action"
+name: "deps(updatecli): update the Updatecli version used by updatecli-action"
 pipelineid: "{{ .pipelineid }}"
-version: v0.103.0
+version: "0.116.0"
 
 sources:
   updatecli:
@@ -17,7 +17,7 @@ sources:
 
 targets:
   githubaction:
-    name: 'deps: update Updatecli used by Github Action to {{ source "updatecli" }}'
+    name: 'deps(updatecli): update Updatecli to {{ source "updatecli" }}'
     kind: yaml
     spec:
       engine: yamlpath

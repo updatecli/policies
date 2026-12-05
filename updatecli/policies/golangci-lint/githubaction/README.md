@@ -42,12 +42,13 @@ The default `scm.env_token` value is `GITHUB_TOKEN`. For non-GitHub providers, s
 
 The default `values.yaml` exposes these top-level inputs:
 
-- `name`: pipeline name (defaults to `deps: Updatecli version used by GitHub action`)
+- `name`: pipeline name (defaults to `deps(golangci-lint): update golangci-lint in GitHub Actions workflows`)
 - `pipelineid`: optional pipeline identifier
-- `automerge`: controls GitHub and GitHub search pull request automerge behavior
-- `merge.strategy`: pull request merge strategy, one of `auto`, `client` or `manual`, overriding `automerge` when set
+- `merge.strategy`: pull request merge strategy, one of `manual` (default, never merges), `auto` (GitHub auto-merge) or `client` (Updatecli merges after `merge.after`)
+- `automerge`: deprecated, use `merge.strategy: auto`. `automerge: true` still enables auto-merge while `merge.strategy` is empty
 - `merge.after`: how long a `client` merge waits before merging, such as `24h`
 - `labels`: labels applied on GitHub and GitHub search pull requests
+- `pipeline.labels`: labels set on the pipeline, to select it with `--labels` (default: `ecosystem: golangci-lint`, `policy: githubaction`)
 - `scm`: optional SCM configuration used to open pull requests
 - `versionpattern`: semver pattern used to filter releases (default: `*`)
 - `github.env_token`: environment variable name holding the GitHub token (default: `GITHUB_TOKEN`)
@@ -59,7 +60,8 @@ The following example updates golangci-lint in GitHub Action workflows and opens
 
 ```yaml
 pipelineid: "golangci-lint"
-automerge: false
+merge:
+  strategy: manual
 
 labels:
   - chore
@@ -105,7 +107,7 @@ scm:
 This policy renders a manifest with the following structure:
 
 ```yaml
-name: deps: Updatecli version used by GitHub action
+name: "deps(golangci-lint): update golangci-lint in GitHub Actions workflows"
 pipelineid: <pipelineid>
 
 sources:
@@ -158,16 +160,34 @@ updatecli pipeline apply --config updatecli.d --values values.yaml
 Consume the published bundle directly from a registry:
 
 ```sh
-updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.8.0
+updatecli manifest show --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0
 ```
 
 ```sh
-updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.8.0
+updatecli pipeline diff --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0
 ```
 
 ```sh
-updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.8.0
+updatecli pipeline apply --values values.yaml ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0
 ```
+
+### Pin it in a compose file
+
+Pin the policy by tag and digest: a tag can be republished, the digest guarantees what runs.
+Give the entry an `id` and set the same `pipelineid`:
+
+```yaml
+policies:
+  - name: Automatically update GitHub action workflows with the latest golangci-lint version
+    id: golangci-lint
+    policy: ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0@sha256:<digest>
+    valuesinline:
+      pipelineid: golangci-lint
+```
+
+Find the digest of a tag with `crane digest ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0`, or with
+`docker buildx imagetools inspect ghcr.io/updatecli/policies/golangci-lint/githubaction:0.10.0`. To keep the pin current, run the
+`autodiscovery/updatecli` policy on your compose file.
 
 ## Authentication
 
@@ -202,7 +222,7 @@ updatecli manifest push \
 After publishing, reference the bundle by tag:
 
 ```sh
-updatecli manifest show "$OCI_REGISTRY/golangci-lint/githubaction:0.8.0"
+updatecli manifest show "$OCI_REGISTRY/golangci-lint/githubaction:0.10.0"
 ```
 
 ## Troubleshooting
@@ -233,7 +253,7 @@ updatecli manifest show "$OCI_REGISTRY/golangci-lint/githubaction:0.8.0"
 
 3. Confirm repository targeting values such as `owner`, `repository`, `branch`, or `search`.
 
-4. For GitHub and GitHub search, remember that `labels` and `automerge` are applied only when the policy creates GitHub pull requests.
+4. For GitHub and GitHub search, remember that `labels` and `merge` are applied only when the policy creates GitHub pull requests.
 
 ## Related Documentation
 
