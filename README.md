@@ -220,7 +220,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: updatecli/updatecli-action@v3.13.0
+      - uses: updatecli/updatecli-action@v3.14.0
       - run: updatecli compose apply --file updatecli-compose.yaml
         env:
           UPDATECLI_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
