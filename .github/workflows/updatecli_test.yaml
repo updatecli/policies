@@ -16,8 +16,15 @@ jobs:
         uses: "updatecli/updatecli-action@46914499113c0dc093e64a1b77dd6b6b6141dedc" # v3.14.0
         with:
           version: "v0.127.0"
+      # Catch unknown keys, missing files and invalid manifests before the dry run.
+      - name: "Validate updatecli configuration"
+        run: "updatecli compose validate"
+        env:
+          # This step is executed in untrusted context. We use a token with minimal permissions.
+          UPDATECLI_GITHUB_USERNAME: ${{ github.actor }}
+          UPDATECLI_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: "Test updatecli in dry-run mode"
-        run: "updatecli compose diff"
+        run: "updatecli compose diff --disable-changelog"
         env:
           # This step is executed in untrusted context. We use a token with minimal permissions.
           UPDATECLI_GITHUB_USERNAME: ${{ github.actor }}
