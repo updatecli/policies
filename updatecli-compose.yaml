@@ -16,7 +16,7 @@ policies:
     policy: ghcr.io/updatecli/policies/updatecli/githubaction:0.11.0@sha256:c0874fc70f7ce7061809f28f6b3a0c044d140c1e104535864e4d4efea2550452
 
   - name: Update Updatecli policies
-    policy: ghcr.io/updatecli/policies/updatecli/autodiscovery:0.9.0@sha256:67026697434a99f6e01a662caa662e8ed02e39e8abf8f7399ab673d113abb360
+    policy: ghcr.io/updatecli/policies/updatecli/autodiscovery:0.10.0@sha256:c5e2e144aeb8132741c208c77fa0aaae80eb6e1e608c78f618dc29ee8cc582a1
 
   - name: Handle GitHub action version update
     policy: ghcr.io/updatecli/policies/autodiscovery/githubaction:0.5.0@sha256:7dd97c132950994dc3fb89e0bc77037358e9168d8e6980705b2a06e444270626
