@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - "<no value>"
+      - "main"
   schedule:
     - cron: "0 3 * * *"
 permissions: {}
